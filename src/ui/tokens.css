@@ -1,0 +1,35 @@
+:root,
+:host {
+  --accent: #6e2a34;
+  --c900: var(--accent);
+  --c700: #84404a;
+  --c50: #f8e8ec;
+  --c100: #f1e1e5;
+  --c120: #f1d3da;
+  --c150: #efd9df;
+  --off: #e6cdd3;
+  --c300: #d9b9bf;
+  --c400: #c9a3aa;
+  --c600: #9c7a80;
+}
+
+:root[data-theme]:not([data-theme='wine']),
+:host([data-theme]:not([data-theme='wine'])) {
+  --c700: color-mix(in srgb, var(--accent), white 13%);
+  --c50: color-mix(in srgb, var(--accent) 10%, white);
+  --c100: color-mix(in srgb, var(--accent) 14%, white);
+  --c120: color-mix(in srgb, var(--accent) 20%, white);
+  --c150: color-mix(in srgb, var(--accent) 18%, white);
+  --off: color-mix(in srgb, var(--accent) 23%, white);
+  --c300: color-mix(in srgb, var(--accent) 34%, white);
+  --c400: color-mix(in srgb, var(--accent) 45%, white);
+  --c600: color-mix(in srgb, var(--accent) 67%, white);
+}
+
+/* Design icons, tinted with the current text colour. */
+.icon {
+  display: block;
+  flex: none;
+  background: currentColor;
+  mask: var(--src) center / 100% 100% no-repeat;
+}
