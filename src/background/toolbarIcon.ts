@@ -27,10 +27,11 @@ export async function drawIcon(size: number, theme: ThemeId): Promise<OffscreenC
   return canvas;
 }
 
+/** In the toolbar and the side panel title: the figure alone, in white, with no background. */
 export async function paintToolbarIcon(theme: ThemeId): Promise<void> {
   const imageData: Record<number, ImageData> = {};
   for (const size of [16, 32]) {
-    imageData[size] = (await drawIcon(size, theme)).getContext('2d')!.getImageData(0, 0, size, size);
+    imageData[size] = (await tintedIllustration(size, '#ffffff')).getContext('2d')!.getImageData(0, 0, size, size);
   }
   await chrome.action.setIcon({ imageData });
   await chrome.action.setBadgeBackgroundColor({ color: THEMES[theme] });
