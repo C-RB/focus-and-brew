@@ -11,6 +11,9 @@
   --c300: #d9b9bf;
   --c400: #c9a3aa;
   --c600: #9c7a80;
+  --c500: #a9777f;
+  --text-secondary: #7a5a60;
+  --border: #ebd3d8;
 }
 
 :root[data-theme]:not([data-theme='wine']),
@@ -24,6 +27,9 @@
   --c300: color-mix(in srgb, var(--accent) 34%, white);
   --c400: color-mix(in srgb, var(--accent) 45%, white);
   --c600: color-mix(in srgb, var(--accent) 67%, white);
+  --c500: color-mix(in srgb, var(--accent) 58%, white);
+  --text-secondary: color-mix(in srgb, var(--accent) 78%, #666);
+  --border: color-mix(in srgb, var(--accent) 15%, white);
 }
 
 /* Design icons, tinted with the current text colour. */

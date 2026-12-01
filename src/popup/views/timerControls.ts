@@ -1,28 +1,25 @@
-import type { Data } from '../../domain/types.ts';
-import { send, type TimerCommand } from '../../platform/messages.ts';
+import type { Data, Status } from '../../domain/types.ts';
 import { h } from '../../ui/dom.ts';
 import { iconButton, textButton } from '../../ui/icon.ts';
-import { minimizeToPage } from '../minimize.ts';
+import { withTooltip } from '../../ui/tooltip.ts';
+import { resetTimer, skipPhase, toggleTimer } from '../timerActions.ts';
 
-const command = (type: TimerCommand) => () => void send({ type });
+const PRIMARY: Record<Exclude<Status, 'done'>, { label: string; icon: string }> = {
+  idle: { label: 'Comenzar', icon: 'play' },
+  running: { label: 'Pausar', icon: 'pause' },
+  paused: { label: 'Continuar', icon: 'play' },
+};
 
-async function startTimer(openMinimized: boolean): Promise<void> {
-  await send({ type: 'start' });
-  if (openMinimized) await minimizeToPage();
-}
-
-export function timerControls({ timer, settings }: Data): HTMLElement {
-  if (timer.status === 'idle') {
-    const start = () => void startTimer(settings.openMinimized);
-    return h('div', { className: 'controls' }, textButton('INICIAR', 'play', 'pill wide', start));
-  }
-
-  const paused = timer.status === 'paused';
+export function timerControls(data: Data): HTMLElement {
+  const { label, icon } = PRIMARY[data.timer.status as keyof typeof PRIMARY];
+  const reset = iconButton('reset', 16, 'Reiniciar sesión', 'square', () => resetTimer(data));
+  const skip = iconButton('skip', 16, 'Saltar', 'square', () => skipPhase(data));
+  const primary = textButton(label, icon, 'primary-action', () => toggleTimer(data));
   return h(
     'div',
     { className: 'controls' },
-    iconButton('reset', 16, 'Reiniciar', 'round', command('reset')),
-    textButton(paused ? 'SEGUIR' : 'PAUSAR', paused ? 'play' : 'pause', 'pill', command(paused ? 'start' : 'pause')),
-    iconButton('skip', 16, 'Saltar', 'round', command('skip')),
+    withTooltip(reset, 'Reiniciar sesión', 'R'),
+    withTooltip(primary, label, 'Espacio'),
+    withTooltip(skip, 'Saltar', 'S'),
   );
 }

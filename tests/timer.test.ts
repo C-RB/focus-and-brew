@@ -30,7 +30,7 @@ test('the long break follows the last round, then the cycle restarts', () => {
   const result = t.complete(lastBreak, preset, on, 15 * MIN)!;
   assert.equal(result.timer.round, 1);
   assert.equal(result.timer.status, 'running');
-  assert.equal(result.session, null);
+  assert.deepEqual(result.session, { at: 15 * MIN, minutes: 15 });
 });
 
 test('removing a preset leaves the others', () => {

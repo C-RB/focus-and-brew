@@ -57,7 +57,8 @@ export function skipBreak(timer: TimerState, preset: Preset, now: number): Timer
 export interface Completion {
   timer: TimerState;
   finished: Phase;
-  session: Session | null;
+  /** The finished phase, to be added to the history. */
+  session: Session;
 }
 
 /** Returns null while the running phase still has time left. */
@@ -81,7 +82,7 @@ export function complete(
   const round = nextRound(preset, timer.round);
   return {
     finished: 'break',
-    session: null,
+    session: { at: timer.endsAt, minutes: durationMs(preset, 'break', timer.round) / MINUTE },
     timer: auto.autoStartFocus ? running(preset, 'focus', round, now) : idle(preset, 'focus', round),
   };
 }

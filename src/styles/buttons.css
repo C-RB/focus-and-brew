@@ -1,0 +1,18 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  flex: none;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.button.primary { background: var(--c900); color: white; }
+.button.outline { border: 1px solid var(--c300); background: white; }
+.actions { display: flex; gap: 8px; }
+.actions .button { flex: 1; }
+.actions.footer { flex: none; padding: 12px 16px 14px; border-top: 1px solid var(--border); background: white; }
+.button.danger { height: 32px; font-size: 12px; color: var(--c600); }

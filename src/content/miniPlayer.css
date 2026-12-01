@@ -9,23 +9,28 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px;
-  border-radius: 30px;
-  background: var(--c900);
-  color: var(--c50);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  color: var(--c900);
+  box-shadow: 0 8px 24px rgba(31, 23, 26, 0.16);
   font-family: 'FB Lato', Lato, sans-serif;
   white-space: nowrap;
+  /* It can be dragged anywhere on the window. */
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
 }
+.mini:active { cursor: grabbing; }
 .mini[hidden] { display: none; }
-.ring { position: relative; width: 44px; height: 44px; }
+.ring { position: relative; width: 32px; height: 32px; }
 .ring-svg { position: absolute; inset: 0; fill: none; }
-.ring .track { stroke: var(--c700); stroke-width: 3; }
-.ring .arc { stroke: var(--c50); stroke-width: 3.5; }
-.ring .icon { position: absolute; left: 11px; top: 11px; }
-.label { font-size: 10px; font-weight: 700; line-height: 1.2; letter-spacing: 0.12em; color: var(--c120); }
-.time { font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
-button { width: 36px; height: 36px; border: 0; border-radius: 18px; display: grid; place-items: center; cursor: pointer; }
-button:focus-visible { outline: 2px solid var(--c50); outline-offset: 2px; }
-.primary { background: var(--c50); color: var(--c900); }
-.secondary { background: var(--c700); color: var(--c50); }
+.ring .track { stroke: var(--c150); stroke-width: 2.5; }
+.ring .arc { stroke: var(--c900); stroke-width: 2.5; }
+.ring .icon { position: absolute; left: 8px; top: 8px; }
+.label { font-size: 11px; line-height: 1.3; color: var(--c500); }
+.time { font-size: 18px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+button { width: 32px; height: 32px; border: 0; border-radius: 10px; display: grid; place-items: center; cursor: pointer; background: transparent; color: var(--c900); }
+button:hover { background: var(--c150); }
+button:focus-visible { outline: 2px solid var(--c900); outline-offset: 2px; }

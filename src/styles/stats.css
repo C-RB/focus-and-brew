@@ -1,0 +1,51 @@
+.split { display: flex; flex: none; overflow: hidden; border-radius: 12px; background: var(--c150); }
+.total { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 16px 16px; }
+.total h2 { font-size: 15px; line-height: 1.1; letter-spacing: 0.14em; }
+.total p { display: flex; align-items: baseline; gap: 4px; }
+.total strong { font-size: 54px; font-weight: 400; line-height: 1; }
+.total small { font-size: 12px; color: var(--text-secondary); }
+.total.focus { background: var(--c900); color: var(--c50); }
+.total.focus small { color: var(--c120); }
+
+.stats-card { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px; }
+.stats-card > p { font-size: 12px; color: var(--text-secondary); }
+.card-title { display: flex; align-items: center; justify-content: space-between; }
+.card-title h2 { font-size: 14px; }
+.card-title > span { font-size: 12px; font-weight: 700; }
+.card-title .muted { font-weight: 400; color: var(--c500); }
+.today .cup-row { justify-content: space-between; }
+.cup-row .pending { color: var(--off); }
+.progress { height: 6px; overflow: hidden; border-radius: 4px; background: var(--c150); }
+.progress i { display: block; height: 100%; border-radius: 4px; background: var(--c900); }
+
+.card-title .streak { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; }
+
+/* The plot sits under a margin for the value of the best day; day names below. */
+.chart { --plot: 140px; position: relative; flex: none; height: calc(var(--plot) + 46px); }
+.grid { position: absolute; inset: 20px 0 auto; height: var(--plot); display: flex; flex-direction: column; justify-content: space-between; }
+.grid span { display: flex; align-items: center; gap: 8px; height: 0; min-width: 0; font-size: 12px; color: var(--c500); }
+.grid span::after { content: ''; flex: 1; border-top: 1px dashed var(--c150); }
+.bars { position: absolute; inset: 20px 0 0 34px; display: flex; }
+.bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: calc(var(--plot) + 26px); }
+.bar i { position: relative; width: 26px; flex: none; border-radius: 4px 4px 0 0; background: var(--c400); }
+.bar small { height: 26px; padding-top: 8px; font-size: 12px; line-height: 1; color: var(--c500); }
+.bar.best i { background: var(--c900); }
+.bar.best small { font-weight: 700; color: var(--c900); }
+.bar em { position: absolute; bottom: calc(100% + 4px); left: 50%; translate: -50%; padding: 2px 8px; border-radius: 10px; background: var(--c120); font-size: 12px; font-style: normal; font-weight: 700; white-space: nowrap; }
+
+/* One column per week. The same gap across and down keeps every square apart. */
+.weeks { display: flex; gap: 4px; width: 100%; max-width: 420px; margin: 0 auto; }
+.column { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.column:first-child { flex: none; width: 26px; }
+.column small { height: 16px; font-size: 11px; line-height: 16px; color: var(--c500); white-space: nowrap; }
+.column span { flex: 1; display: flex; align-items: center; font-size: 11px; line-height: 0; color: var(--c500); }
+.map i { width: 100%; aspect-ratio: 1; border-radius: 3px; }
+.map .legend i { width: 12px; }
+.map .level-0 { background: color-mix(in srgb, var(--c900) 8%, white); }
+.map .level-1 { background: color-mix(in srgb, var(--c900) 30%, white); }
+.map .level-2 { background: color-mix(in srgb, var(--c900) 52%, white); }
+.map .level-3 { background: color-mix(in srgb, var(--c900) 76%, white); }
+.map .level-4 { background: var(--c900); }
+.map i.today { box-shadow: 0 0 0 1.5px white, 0 0 0 3px var(--c900); }
+.map i.future { visibility: hidden; }
+.legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 12px; color: var(--c500); }

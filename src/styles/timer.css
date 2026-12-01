@@ -1,0 +1,92 @@
+.timer { display: flex; height: 385px; }
+
+.pane {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px 14px;
+}
+.pane.active { background: var(--c900); color: var(--c50); }
+.pane.waiting, .pane.next { background: var(--c50); color: var(--text-secondary); }
+.spacer { flex: 1; }
+
+.topbar { display: flex; align-items: center; gap: 6px; width: 100%; height: 32px; flex: none; }
+.topbar.end { justify-content: flex-end; gap: 0; }
+.brand { font-size: 12px; font-weight: 700; }
+.pane:not(.active) .topbar, .pane:not(.active) .nav { color: var(--c900); }
+.nav { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; }
+.nav:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+
+.pane h2 { font-size: 15px; font-weight: 700; line-height: 1.1; letter-spacing: 0.14em; }
+
+.ring { position: relative; width: 100px; height: 100px; flex: none; }
+.ring-svg { position: absolute; inset: 0; fill: none; stroke: currentColor; }
+.ring .track { stroke-width: 1; stroke-dasharray: 0.35 0.65; }
+.ring .arc { stroke-width: 3; }
+.ring.solid .track { stroke-width: 4; stroke-dasharray: none; }
+.ring .icon { position: absolute; left: 27px; top: 27px; }
+.waiting .ring { color: var(--c400); }
+.next .ring, .next .time { color: var(--c900); }
+
+.time { font-size: 54px; line-height: 1; font-variant-numeric: tabular-nums; }
+.waiting .time { color: var(--c500); }
+.paused .ring, .paused .time { opacity: 0.55; }
+.caption { font-size: 12px; }
+.active .caption { color: var(--c120); }
+
+.controls { display: flex; align-items: center; gap: 6px; width: 100%; }
+.square { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--c700); color: var(--c50); }
+.primary-action, .rest { height: 40px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; font-size: 14px; font-weight: 700; }
+.primary-action { flex: 1; background: var(--c50); color: var(--c900); }
+
+.goal { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.goal h3 { font-size: 10px; line-height: 1.2; letter-spacing: 0.12em; }
+.goal p { font-size: 12px; }
+.cup-row { display: flex; gap: 3px; color: var(--c900); }
+.active .cup-row { color: var(--c50); }
+.active .cup-row .pending { color: var(--c700); }
+
+/* Tooltips: below the navigation, above the controls. */
+[data-tip] { position: relative; }
+[data-tip]:hover::after, [data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  bottom: calc(100% + 6px);
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent), black 40%);
+  color: white;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: pre;
+  pointer-events: none;
+}
+.controls > [data-tip]:last-child::after, .nav[data-tip]::after { left: auto; right: 0; }
+.nav[data-tip]::after { bottom: auto; top: calc(100% + 4px); }
+
+/* A small pill in the gap between the brand and the navigation, so it covers nothing. */
+.toast {
+  position: fixed;
+  z-index: 10;
+  top: 13px;
+  left: 207px;
+  translate: -50%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 4px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: white;
+  color: var(--text-secondary);
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.18);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.toast button { height: 24px; padding: 0 8px; border-radius: 12px; background: var(--c120); color: var(--c900); font-weight: 700; cursor: pointer; }

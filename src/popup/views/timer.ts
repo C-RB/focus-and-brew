@@ -1,5 +1,5 @@
 import { h } from '../../ui/dom.ts';
-import type { Context, View } from '../context.ts';
+import type { Context, View } from '../../app/context.ts';
 import { doneView } from './done.ts';
 import { timerPane } from './timerPane.ts';
 

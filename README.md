@@ -23,14 +23,17 @@ En `chrome://extensions` (o `brave://extensions`), activa el **modo de desarroll
 
 | Carpeta | Responsabilidad |
 | --- | --- |
-| `src/domain/` | Lógica pura (temporizador, timers, estadísticas, formatos). No usa APIs del navegador. |
+| `src/domain/` | Lógica pura (temporizador, ciclo, estadísticas, mapa de actividad, formatos). No usa APIs del navegador. |
 | `src/platform/` | Acceso compartido a Chrome: almacenamiento, mensajes y archivos |
 | `src/ui/` | Piezas visuales compartidas: elementos, iconos, anillo, temas y textos |
 | `src/background/` | Service worker: órdenes, ciclo de fases, alarma, icono y notificaciones |
-| `src/popup/` | Popup: estado, navegación, `views/` (pantallas), `components/` y `styles/` |
-| `src/content/` | Mini reproductor sobre la página |
+| `src/app/` | Lo que comparten las dos ventanas: estado, navegación y redibujado |
+| `src/popup/` | Ventana pequeña: solo el temporizador |
+| `src/panel/` | Barra lateral (Timers, Estadísticas, Ajustes): plegable dentro de la página; en pestañas especiales, la de Chrome |
+| `src/content/` | Lo que se dibuja sobre las páginas: mini reproductor y barra plegable |
+| `src/styles/` | Estilos de las dos ventanas |
 | `src/offscreen/` | Documento oculto que genera el sonido de aviso |
-| `public/` | `manifest.json`, `popup.html`, iconos |
+| `public/` | `manifest.json`, `popup.html`, `sidepanel.html`, iconos |
 
 ## Reglas de código
 

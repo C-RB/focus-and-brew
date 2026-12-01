@@ -1,0 +1,2 @@
+:host { all: initial; position: fixed; inset: 0 0 0 auto; width: var(--width); z-index: 2147483647; }
+iframe { display: block; width: 100%; height: 100%; border: 0; color-scheme: light; }

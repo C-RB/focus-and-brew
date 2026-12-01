@@ -4,6 +4,7 @@ import type { Data, Preset, TimerState } from '../domain/types.ts';
 import type { Message, TimerCommand } from '../platform/messages.ts';
 import { load, save } from '../platform/storage.ts';
 import { refresh } from './lifecycle.ts';
+import { dismissPhaseEnd } from './notifications.ts';
 import { playSound } from './sound.ts';
 
 const TRANSITIONS: Record<TimerCommand, (state: TimerState, preset: Preset, now: number) => TimerState> = {
@@ -22,6 +23,8 @@ async function confirmStart({ timer, settings }: Data, command: TimerCommand): P
 
 async function runTimerCommand(data: Data, command: TimerCommand): Promise<void> {
   await save({ timer: TRANSITIONS[command](data.timer, activePreset(data), Date.now()) });
+  // Acting on the timer makes the last notice out of date.
+  await dismissPhaseEnd();
   await confirmStart(data, command);
 }
 
@@ -53,10 +56,12 @@ async function expandPlayer(): Promise<void> {
   await chrome.action.openPopup().catch(() => undefined);
 }
 
-function apply(data: Data, message: Exclude<Message, { type: 'expand' }>): Promise<void> {
+function apply(data: Data, message: Exclude<Message, { type: 'expand' | 'showTimer' }>): Promise<void> {
   switch (message.type) {
     case 'sync':
       return Promise.resolve();
+    case 'restore':
+      return save({ timer: message.timer });
     case 'selectPreset':
       return selectPreset(data, message.id);
     case 'savePreset':
@@ -68,7 +73,7 @@ function apply(data: Data, message: Exclude<Message, { type: 'expand' }>): Promi
   }
 }
 
-export async function handleMessage(message: Message): Promise<void> {
+export async function handleMessage(message: Exclude<Message, { type: 'showTimer' }>): Promise<void> {
   if (message.type === 'expand') return expandPlayer();
   // Refresh first so the command acts on an up-to-date timer, and after to reschedule.
   await refresh();

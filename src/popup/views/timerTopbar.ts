@@ -1,23 +1,30 @@
 import type { Phase } from '../../domain/types.ts';
 import { h } from '../../ui/dom.ts';
-import { iconButton } from '../../ui/icon.ts';
-import type { Context } from '../context.ts';
+import { icon, iconButton } from '../../ui/icon.ts';
+import { withTooltip } from '../../ui/tooltip.ts';
 import { minimizeToPage } from '../minimize.ts';
+import { showInPanel } from '../panelLink.ts';
 
-const brand = () => h('div', { className: 'topbar' }, h('span', { className: 'brand' }, 'Focus & Brew'));
+function brand(): HTMLElement {
+  return h('div', { className: 'topbar' }, icon('focus', 18), h('span', { className: 'brand' }, 'Focus & Brew'));
+}
 
-function navigation(context: Context): HTMLElement {
+function navButton(name: string, label: string, onclick: () => void): HTMLElement {
+  return withTooltip(iconButton(name, 16, label, 'nav', onclick), label);
+}
+
+function navigation(): HTMLElement {
   return h(
     'nav',
     { className: 'topbar end' },
-    iconButton('timer', 18, 'Temporizadores', 'nav', () => context.go({ name: 'timers' })),
-    iconButton('stats', 18, 'Estadísticas', 'nav', () => context.go({ name: 'stats' })),
-    iconButton('settings', 18, 'Ajustes', 'nav', () => context.go({ name: 'settings' })),
-    iconButton('minimize', 18, 'Minimizar en la página', 'nav', () => void minimizeToPage()),
+    navButton('timer', 'Temporizadores', () => showInPanel('timers')),
+    navButton('stats', 'Estadísticas', () => showInPanel('stats')),
+    navButton('settings', 'Ajustes', () => showInPanel('settings')),
+    navButton('minimize', 'Minimizar', () => void minimizeToPage()),
   );
 }
 
 /** The focus pane carries the brand and the break pane the navigation. */
-export function timerTopbar(context: Context, phase: Phase): HTMLElement {
-  return phase === 'focus' ? brand() : navigation(context);
+export function timerTopbar(phase: Phase): HTMLElement {
+  return phase === 'focus' ? brand() : navigation();
 }

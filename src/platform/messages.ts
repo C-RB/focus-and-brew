@@ -1,11 +1,13 @@
-import type { Cue, Preset } from '../domain/types.ts';
+import type { Cue, Preset, TimerState } from '../domain/types.ts';
 
 export type TimerCommand = 'start' | 'pause' | 'reset' | 'skip' | 'startBreak' | 'skipBreak';
 
 export type Message =
   | { type: TimerCommand }
   | { type: 'sync' }
+  | { type: 'restore'; timer: TimerState }
   | { type: 'expand' }
+  | { type: 'showTimer' }
   | { type: 'selectPreset'; id: string }
   | { type: 'savePreset'; preset: Preset }
   | { type: 'deletePreset'; id: string };

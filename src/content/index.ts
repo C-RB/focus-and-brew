@@ -1,35 +1,14 @@
-// Entry point of the content script: shows or hides the mini player as the data changes.
-import type { Data } from '../domain/types.ts';
+// Entry point of the content script: only wires events to the mini player and the drawer.
+import { onDrawerRequest } from '../platform/drawer.ts';
 import { load, onDataChange } from '../platform/storage.ts';
-import { loadFonts } from './fonts.ts';
-import { createMiniPlayer, type MiniPlayer } from './miniPlayer.ts';
+import { openDrawer } from './drawer.ts';
+import { keepPlayerInside, showPlayer } from './playerController.ts';
 
-let player: MiniPlayer | null = null;
-let interval: ReturnType<typeof setInterval> | undefined;
+const refresh = async () => showPlayer(await load());
 
-function unmount(): void {
-  clearInterval(interval);
-  player?.element.remove();
-  player = null;
-}
-
-function tick(): void {
-  // After an extension reload this script is orphaned and must remove its player.
-  if (!chrome.runtime?.id) return unmount();
-  player?.update();
-}
-
-function mount(data: Data): void {
-  unmount();
-  if (!data.minimized) return;
-  loadFonts();
-  player = createMiniPlayer(data);
-  document.documentElement.append(player.element);
-  tick();
-  interval = setInterval(tick, 250);
-}
-
-const refresh = async () => mount(await load());
-
-onDataChange(() => void refresh(), ['minimized', 'timer', 'settings']);
+onDataChange(() => void refresh(), ['minimized', 'timer', 'settings', 'playerPosition']);
+window.addEventListener('resize', keepPlayerInside);
+onDrawerRequest(({ type }) => {
+  if (type === 'drawer:open') openDrawer();
+});
 void refresh();

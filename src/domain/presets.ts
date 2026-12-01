@@ -1,13 +1,13 @@
 import type { Data, Preset } from './types.ts';
 
 export const DEFAULT_PRESET: Preset = {
-  id: 'classic', name: 'Clásico', focus: 25, shortBreak: 5, longBreak: 15, rounds: 4, custom: false,
+  id: 'classic', name: 'Clásico', focus: 25, shortBreak: 5, longBreak: 15, rounds: 4, custom: false, coffee: 'filter',
 };
 
 export const BUILT_IN_PRESETS: Preset[] = [
   DEFAULT_PRESET,
-  { id: 'deep', name: 'Trabajo profundo', focus: 50, shortBreak: 10, longBreak: 20, rounds: 2, custom: false },
-  { id: 'sprint', name: 'Sprint rápido', focus: 15, shortBreak: 3, longBreak: 10, rounds: 4, custom: false },
+  { id: 'deep', name: 'Trabajo profundo', focus: 50, shortBreak: 10, longBreak: 20, rounds: 2, custom: false, coffee: 'mug' },
+  { id: 'sprint', name: 'Sprint rápido', focus: 15, shortBreak: 3, longBreak: 10, rounds: 4, custom: false, coffee: 'espresso' },
 ];
 
 export function allPresets(data: Data): Preset[] {

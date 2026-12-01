@@ -1,6 +1,6 @@
 import { activePreset } from '../domain/presets.ts';
-import { complete } from '../domain/timer.ts';
-import type { Data, Phase, Settings } from '../domain/types.ts';
+import { complete, type Completion } from '../domain/timer.ts';
+import type { Data, Phase, Session, Settings } from '../domain/types.ts';
 import { load, save } from '../platform/storage.ts';
 import { updateBadge } from './badge.ts';
 import { notifyPhaseEnd } from './notifications.ts';
@@ -17,15 +17,22 @@ async function announce(finished: Phase, { notifications, sound, theme }: Settin
   if (sound) await playSound(finished === 'focus' ? 'focusEnd' : 'breakEnd');
 }
 
+const append = (history: Session[], session: Session) => [...history, session].slice(-MAX_SESSIONS);
+
+/** Adds the finished phase to its history. */
+function record({ sessions, breaks }: Data, { finished, session }: Completion): Partial<Data> {
+  return finished === 'focus' ? { sessions: append(sessions, session) } : { breaks: append(breaks, session) };
+}
+
 /** If the running phase is overdue, moves to the next one, records it and announces it. */
 async function completeOverduePhase(data: Data): Promise<Data> {
   const result = complete(data.timer, activePreset(data), data.settings, Date.now());
   if (!result) return data;
 
-  const sessions = result.session ? [...data.sessions, result.session].slice(-MAX_SESSIONS) : data.sessions;
-  await save({ timer: result.timer, sessions });
+  const patch = { timer: result.timer, ...record(data, result) };
+  await save(patch);
   await announce(result.finished, data.settings);
-  return { ...data, timer: result.timer, sessions };
+  return { ...data, ...patch };
 }
 
 async function syncSchedule({ timer }: Data): Promise<void> {

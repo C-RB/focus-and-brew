@@ -9,6 +9,7 @@ const DEFAULT_SETTINGS: Settings = {
   sound: true,
   badge: true,
   openMinimized: false,
+  dailyGoal: 8,
   theme: 'wine',
 };
 
@@ -19,7 +20,9 @@ export function withDefaults(saved: Partial<Data>): Data {
     presetId: DEFAULT_PRESET.id,
     timer: idle(DEFAULT_PRESET),
     sessions: [],
+    breaks: [],
     minimized: false,
+    playerPosition: null,
     ...saved,
     settings: { ...DEFAULT_SETTINGS, ...saved.settings },
   };

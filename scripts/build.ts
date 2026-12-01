@@ -18,7 +18,7 @@ const common = { bundle: true, target: 'chrome120', logLevel: 'info' } as const;
 
 await build({
   ...common,
-  entryPoints: { background: 'src/background/index.ts', popup: 'src/popup/main.ts', offscreen: 'src/offscreen/index.ts' },
+  entryPoints: { background: 'src/background/index.ts', popup: 'src/popup/main.ts', panel: 'src/panel/main.ts', offscreen: 'src/offscreen/index.ts' },
   outdir: 'dist',
   format: 'esm',
 });
@@ -32,7 +32,7 @@ await build({
 });
 await build({
   ...common,
-  entryPoints: { popup: 'src/popup/styles/index.css' },
+  entryPoints: { popup: 'src/styles/index.css', panel: 'src/panel/panel.css' },
   outdir: 'dist',
   external: ['fonts/*'],
 });

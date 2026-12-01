@@ -1,0 +1,22 @@
+.preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.preset { position: relative; min-width: 0; display: flex; border: 1px solid var(--border); border-radius: 12px; background: white; }
+.preset.selected { border: 2px solid var(--c900); background: var(--c120); }
+.preset-choice { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px; border-radius: 12px; text-align: left; cursor: pointer; }
+.medal { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 8px; border-radius: 24px; background: var(--c120); }
+.selected .medal { background: white; }
+.preset-choice strong { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.preset-choice small { font-size: 12px; color: var(--text-secondary); }
+.times { display: flex; align-items: baseline; gap: 5px; margin-top: 4px; font-size: 12px; color: var(--text-secondary); }
+.times b { font-size: 24px; font-weight: 400; color: var(--c900); }
+.ratio { display: flex; gap: 3px; align-self: stretch; margin: 4px 0; }
+.ratio i { flex: 1 1 0; height: 8px; min-width: 8px; border-radius: 4px; background: var(--c900); }
+.ratio i + i { background: var(--c300); }
+.preset-choice .summary { color: var(--c500); }
+.marks { position: absolute; top: 12px; right: 12px; display: flex; align-items: center; gap: 6px; pointer-events: none; }
+.tag { padding: 3px 8px; border-radius: 9px; background: var(--c120); font-size: 10px; font-weight: 700; line-height: 1.2; letter-spacing: 0.12em; }
+.check { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 11px; background: var(--c900); color: white; }
+.edit { position: absolute; right: 6px; bottom: 6px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; cursor: pointer; }
+.edit:hover { background: var(--c150); }
+/* In the bottom corner, always at hand; the margin below the cards keeps it off the last one. */
+.preset-grid { margin-bottom: 52px; }
+.create { position: fixed; right: 16px; bottom: 16px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px; background: var(--c900); color: white; box-shadow: 0 4px 12px rgb(0 0 0 / 0.2); cursor: pointer; }

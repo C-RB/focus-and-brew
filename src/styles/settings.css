@@ -1,0 +1,26 @@
+.settings-card { display: flex; flex-direction: column; padding: 12px 14px; }
+.settings-card h2 { margin-bottom: 6px; font-size: 14px; }
+.setting { display: flex; align-items: center; gap: 10px; min-height: 46px; cursor: pointer; }
+.setting + .setting { border-top: 1px solid var(--border); }
+.setting .grow { display: flex; flex-direction: column; }
+.setting small { font-size: 12px; color: var(--c500); }
+.toggle { appearance: none; position: relative; flex: none; width: 32px; height: 18px; border-radius: 9px; background: var(--c300); transition: background 0.15s; cursor: pointer; }
+.toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: white; transition: translate 0.15s; }
+.toggle:checked { background: var(--c900); }
+.toggle:checked::after { translate: 14px 0; }
+
+.goal-card { gap: 12px; }
+.goal-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.goal-row h2 { margin-bottom: 2px; }
+.goal-card .cup-row { justify-content: center; gap: 8px; padding: 10px; border-radius: 10px; background: var(--c50); }
+.control { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 10px; background: var(--c150); }
+.step { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; cursor: pointer; }
+.step:hover:enabled { background: white; }
+.step:disabled { opacity: 0.35; cursor: default; }
+.value input { width: 32px; height: 32px; text-align: center; font-size: 18px; font-weight: 700; cursor: text; }
+.hint { font-size: 12px; color: var(--text-secondary); }
+
+.swatches { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.swatch { appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--swatch); cursor: pointer; }
+.swatch:checked { border: 2px solid white; box-shadow: 0 0 0 2px var(--swatch); }
+.swatches h2 { margin: 0; }

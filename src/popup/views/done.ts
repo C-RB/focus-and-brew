@@ -1,38 +1,56 @@
 import { activePreset } from '../../domain/presets.ts';
+import { clock } from '../../domain/format.ts';
 import { durationMs } from '../../domain/timer.ts';
 import { send } from '../../platform/messages.ts';
 import { h } from '../../ui/dom.ts';
 import { icon, textButton } from '../../ui/icon.ts';
-import type { Context, View } from '../context.ts';
+import { PHASE_LABEL } from '../../ui/labels.ts';
+import { ring } from '../../ui/ring.ts';
+import { cups } from '../../ui/cups.ts';
+import type { Context, View } from '../../app/context.ts';
+import { timerTopbar } from './timerTopbar.ts';
 
-/** One dot per round, filled up to the one just completed. */
-function roundDots(completed: number, total: number): HTMLElement {
-  const dots = Array.from({ length: total }, (_, i) => h('i', { className: i < completed ? 'on' : '' }));
-  return h('div', { className: 'dots' }, ...dots);
-}
-
-function doneActions(breakMinutes: number): HTMLElement {
+function summary(completed: number, rounds: number): HTMLElement {
   return h(
     'div',
-    { className: 'done-actions' },
-    textButton(`DESCANSAR ${breakMinutes} MIN`, 'play', 'pill wide', () => void send({ type: 'startBreak' })),
-    textButton('SALTAR DESCANSO', null, 'pill ghost', () => void send({ type: 'skipBreak' })),
+    { className: 'pane active' },
+    timerTopbar('focus'),
+    h('div', { className: 'spacer' }),
+    h('div', { className: 'done-check' }, icon('check', 24)),
+    h('h1', {}, '¡Sesión lista!'),
+    h('p', { className: 'caption' }, `${completed} de ${rounds} completadas`),
+    cups(completed, rounds, 16),
+    h('div', { className: 'spacer' }),
   );
 }
 
-export function doneView({ data }: Context): View {
-  const { round } = data.timer;
-  const preset = activePreset(data);
+function nextBreak(ms: number): HTMLElement {
+  const circle = ring(100, 48, 48.5);
+  circle.set(0);
+  return h(
+    'div',
+    { className: 'pane next' },
+    timerTopbar('break'),
+    h('h2', {}, PHASE_LABEL.break),
+    h('div', { className: 'ring solid' }, circle.svg, icon('break-thin', 46)),
+    h('p', { className: 'time' }, clock(ms)),
+    h('p', { className: 'caption' }, 'Tómate un respiro'),
+    h('div', { className: 'spacer' }),
+    textButton('Descansar', 'play', 'rest', () => void send({ type: 'startBreak' })),
+    textButton('Saltar', null, 'skip-break', () => void send({ type: 'skipBreak' })),
+  );
+}
+
+export function doneView(context: Context): View {
+  const { round } = context.data.timer;
+  const preset = activePreset(context.data);
 
   return {
     element: h(
       'section',
-      { className: 'done' },
-      h('div', { className: 'done-check' }, icon('check', 32)),
-      h('p', { className: 'done-count' }, `ENFOQUE ${round} DE ${preset.rounds} COMPLETADO`),
-      h('h1', {}, 'Hora de un descanso'),
-      roundDots(round, preset.rounds),
-      doneActions(durationMs(preset, 'break', round) / 60_000),
+      { className: 'timer' },
+      summary(round, preset.rounds),
+      nextBreak(durationMs(preset, 'break', round)),
     ),
   };
 }

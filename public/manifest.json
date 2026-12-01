@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Focus & Brew",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Temporizador de enfoque con pausas para el café.",
   "minimum_chrome_version": "120",
   "action": {
@@ -16,11 +16,20 @@
     "service_worker": "background.js",
     "type": "module"
   },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
   "permissions": [
+    "sidePanel",
     "storage",
     "alarms",
     "notifications",
-    "offscreen"
+    "offscreen",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
   ],
   "content_scripts": [
     {
@@ -44,6 +53,16 @@
         "http://*/*",
         "https://*/*"
       ]
+    },
+    {
+      "resources": [
+        "sidepanel.html"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "use_dynamic_url": true
     }
   ],
   "icons": {

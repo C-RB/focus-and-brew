@@ -1,6 +1,6 @@
 import { remaining } from '../domain/timer.ts';
 import { send } from '../platform/messages.ts';
-import type { App } from './app.ts';
+import type { App } from '../app/app.ts';
 
 /** Redraws the countdown and asks the worker to advance as soon as a phase runs out. */
 export function startCountdown(app: App): void {

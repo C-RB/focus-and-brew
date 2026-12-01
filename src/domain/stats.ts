@@ -1,6 +1,9 @@
+import { historyWeeks, type HistoryDay } from './activity.ts';
+import { addDays, startOfDay, startOfWeek } from './calendar.ts';
 import type { Session } from './types.ts';
 
-export type Range = 'today' | 'week' | 'month';
+/** More cups would not fit in one row. */
+export const MAX_DAILY_GOAL = 12;
 
 export interface Day {
   label: string;
@@ -9,25 +12,19 @@ export interface Day {
 }
 
 export interface Stats {
-  minutes: number;
-  sessions: number;
+  /** Totals of everything recorded. */
+  focusMinutes: number;
+  focusSessions: number;
+  breakMinutes: number;
+  breakCount: number;
+  cupsToday: number;
   streak: number;
-  days: Day[];
+  /** Current week, Monday first. */
+  week: Day[];
+  history: HistoryDay[][];
 }
 
-interface Period {
-  first: number;
-  length: number;
-}
-
-const startOfDay = (time: number) => new Date(time).setHours(0, 0, 0, 0);
-
-/** Calendar arithmetic, so DST changes do not shift days. */
-function addDays(day: number, amount: number): number {
-  const date = new Date(day);
-  date.setDate(date.getDate() + amount);
-  return date.getTime();
-}
+const totalMinutes = (sessions: Session[]) => sessions.reduce((sum, session) => sum + session.minutes, 0);
 
 function minutesPerDay(sessions: Session[]): Map<number, number> {
   const totals = new Map<number, number>();
@@ -38,32 +35,24 @@ function minutesPerDay(sessions: Session[]): Map<number, number> {
   return totals;
 }
 
-/** Weeks start on Monday. "Today" keeps the week chart for context. */
-function chartPeriod(range: Range, today: number): Period {
-  const date = new Date(today);
-  if (range !== 'month') return { first: addDays(today, -((date.getDay() + 6) % 7)), length: 7 };
-  return {
-    first: new Date(date.getFullYear(), date.getMonth(), 1).getTime(),
-    length: new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(),
-  };
-}
-
-function dayLabel(range: Range, day: number, index: number): string {
-  return range === 'month' ? String(index + 1) : 'DLMXJVS'.charAt(new Date(day).getDay());
-}
-
-function chartDays(range: Range, today: number, totals: Map<number, number>): Day[] {
-  const { first, length } = chartPeriod(range, today);
-  return Array.from({ length }, (_, index) => {
-    const day = addDays(first, index);
-    return { label: dayLabel(range, day, index), minutes: totals.get(day) ?? 0, today: day === today };
+function weekDays(today: number, totals: Map<number, number>): Day[] {
+  const monday = startOfWeek(today);
+  return Array.from('LMXJVSD', (label, index) => {
+    const day = addDays(monday, index);
+    return { label, minutes: totals.get(day) ?? 0, today: day === today };
   });
 }
 
-function sessionsInRange(sessions: Session[], range: Range, today: number): Session[] {
-  const from = range === 'today' ? today : chartPeriod(range, today).first;
-  const until = addDays(today, 1);
-  return sessions.filter((session) => session.at >= from && session.at < until);
+/** Index of the day with most focus, or null if the week is empty. */
+export function bestDay(week: Day[]): number | null {
+  const max = Math.max(...week.map((day) => day.minutes));
+  return max > 0 ? week.findIndex((day) => day.minutes === max) : null;
+}
+
+/** A round figure at or above the tallest bar, in four equal steps. */
+export function chartTop(week: Day[]): number {
+  const max = Math.max(...week.map((day) => day.minutes));
+  return Math.max(1, Math.ceil(max / 40)) * 40;
 }
 
 /** A day without sessions yet does not break the streak until it is over. */
@@ -77,15 +66,24 @@ function streakLength(totals: Map<number, number>, today: number): number {
   return streak;
 }
 
-export function stats(sessions: Session[], range: Range, now: number): Stats {
+/** One cup per focus session finished today. */
+export function cupsToday(sessions: Session[], now: number): number {
+  const today = startOfDay(now);
+  return sessions.filter((session) => startOfDay(session.at) === today).length;
+}
+
+export function stats(sessions: Session[], breaks: Session[], now: number): Stats {
   const today = startOfDay(now);
   const totals = minutesPerDay(sessions);
-  const inRange = sessionsInRange(sessions, range, today);
 
   return {
-    minutes: inRange.reduce((sum, session) => sum + session.minutes, 0),
-    sessions: inRange.length,
+    focusMinutes: totalMinutes(sessions),
+    focusSessions: sessions.length,
+    breakMinutes: totalMinutes(breaks),
+    breakCount: breaks.length,
+    cupsToday: cupsToday(sessions, now),
     streak: streakLength(totals, today),
-    days: chartDays(range, today, totals),
+    week: weekDays(today, totals),
+    history: historyWeeks(today, totals),
   };
 }
