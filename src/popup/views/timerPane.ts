@@ -7,6 +7,7 @@ import { icon } from '../../ui/icon.ts';
 import { PHASE_LABEL } from '../../ui/labels.ts';
 import { ring, type Ring } from '../../ui/ring.ts';
 import type { Context, View } from '../../app/context.ts';
+import { cycleRestart } from './cycleRestart.ts';
 import { timerAside } from './timerAside.ts';
 import { timerControls } from './timerControls.ts';
 import { timerTopbar } from './timerTopbar.ts';
@@ -51,7 +52,7 @@ export function timerPane(context: Context, phase: Phase): View {
   circle.set(0);
 
   const bottom = active
-    ? [h('div', { className: 'spacer' }), timerControls(data)]
+    ? [cycleRestart(data), h('div', { className: 'spacer' }), timerControls(data)]
     : timerAside(data, phase);
   const state = active ? `active ${data.timer.status}` : 'waiting';
 

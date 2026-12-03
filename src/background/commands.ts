@@ -14,6 +14,7 @@ const TRANSITIONS: Record<TimerCommand, (state: TimerState, preset: Preset, now:
   skip: timer.skip,
   startBreak: timer.startBreak,
   skipBreak: timer.skipBreak,
+  restartCycle: (_state, preset) => timer.restartCycle(preset),
 };
 
 /** The start button has a sound; resuming a pause does not. */

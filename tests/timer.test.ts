@@ -37,3 +37,10 @@ test('removing a preset leaves the others', () => {
   const other = { ...preset, id: 'y' };
   assert.deepEqual(removePreset([preset, other], 'x'), [other]);
 });
+
+test('restarting the cycle goes back to the first session, stopped', () => {
+  const late = t.start(t.idle(preset, 'break', 2), 0);
+  assert.deepEqual(t.restartCycle(preset), t.idle(preset));
+  assert.equal(t.restartCycle(preset).round, 1);
+  assert.equal(late.status, 'running');
+});

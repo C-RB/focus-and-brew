@@ -25,6 +25,11 @@ function running(preset: Preset, phase: Phase, round: number, now: number): Time
   return { phase, round, status: 'running', remainingMs: ms, endsAt: now + ms };
 }
 
+/** Back to the first session of the cycle, stopped. */
+export function restartCycle(preset: Preset): TimerState {
+  return idle(preset);
+}
+
 export function start(timer: TimerState, now: number): TimerState {
   if (timer.status !== 'idle' && timer.status !== 'paused') return timer;
   return { ...timer, status: 'running', endsAt: now + timer.remainingMs };

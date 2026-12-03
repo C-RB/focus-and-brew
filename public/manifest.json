@@ -3,7 +3,7 @@
   "name": "Focus & Brew",
   "version": "2.0.0",
   "description": "Temporizador de enfoque con pausas para el café.",
-  "minimum_chrome_version": "120",
+  "minimum_chrome_version": "127",
   "action": {
     "default_popup": "popup.html",
     "default_title": "Focus & Brew",

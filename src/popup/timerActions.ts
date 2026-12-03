@@ -16,12 +16,14 @@ export function toggleTimer(data: Data): void {
 }
 
 /** Runs a command that loses progress and offers to take it back. */
-async function undoable(type: 'reset' | 'skip', previous: TimerState, message: string): Promise<void> {
+async function undoable(type: 'reset' | 'skip' | 'restartCycle', previous: TimerState, message: string): Promise<void> {
   await send({ type });
   offerUndo(message, () => void send({ type: 'restore', timer: previous }));
 }
 
 export const resetTimer = ({ timer }: Data) => void undoable('reset', timer, 'Reiniciado');
+
+export const restartCycle = ({ timer }: Data) => void undoable('restartCycle', timer, 'Ciclo reiniciado');
 
 export const skipPhase = ({ timer }: Data) =>
   void undoable('skip', timer, 'Saltado');

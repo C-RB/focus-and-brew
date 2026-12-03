@@ -1,6 +1,6 @@
 import type { Cue, Preset, TimerState } from '../domain/types.ts';
 
-export type TimerCommand = 'start' | 'pause' | 'reset' | 'skip' | 'startBreak' | 'skipBreak';
+export type TimerCommand = 'start' | 'pause' | 'reset' | 'skip' | 'startBreak' | 'skipBreak' | 'restartCycle';
 
 export type Message =
   | { type: TimerCommand }
