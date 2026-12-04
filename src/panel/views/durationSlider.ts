@@ -1,3 +1,4 @@
+import { text } from '../../i18n/index.ts';
 import { h } from '../../ui/dom.ts';
 import { icon } from '../../ui/icon.ts';
 import { numberField } from '../../ui/numberField.ts';
@@ -22,7 +23,7 @@ export function durationSlider({ label, hint, iconName, min, max, value, onChang
     slider.style.setProperty('--fill', `${fraction * 100}%`);
   };
   const figure = numberField({
-    label: `${label} en minutos`,
+    label: text().edit.inMinutes(label),
     value,
     min,
     max,

@@ -2,6 +2,7 @@ import { clock } from '../domain/format.ts';
 import { activePreset } from '../domain/presets.ts';
 import { durationMs, remaining } from '../domain/timer.ts';
 import type { Data, TimerState } from '../domain/types.ts';
+import { text } from '../i18n/index.ts';
 import { send } from '../platform/messages.ts';
 import { h } from '../ui/dom.ts';
 import { icon, iconButton } from '../ui/icon.ts';
@@ -21,7 +22,7 @@ export interface MiniPlayer {
 function playPauseButton({ status }: TimerState): HTMLElement {
   const running = status === 'running';
   const type = status === 'done' ? 'startBreak' : running ? 'pause' : 'start';
-  return iconButton(running ? 'pause' : 'play', 16, running ? 'Pausar' : 'Iniciar', 'primary', () => void send({ type }));
+  return iconButton(running ? 'pause' : 'play', 16, running ? text().mini.pause : text().mini.start, 'primary', () => void send({ type }));
 }
 
 /** Isolates the player from the page's styles. */
@@ -38,15 +39,15 @@ export function createMiniPlayer(data: Data): MiniPlayer {
   const total = durationMs(preset, timer.phase, timer.round);
   const circle = ring(32, 14.5, 14.5);
   const time = h('p', { className: 'time' });
-  const label = `${timer.phase === 'focus' ? 'Enfoque' : 'Descanso'} · ${timer.round} de ${preset.rounds}`;
+  const label = text().mini.status(timer.phase === 'focus', timer.round, preset.rounds);
 
   const content = h(
     'div',
-    { className: 'mini', attrs: { role: 'group', 'aria-label': 'Temporizador de Focus & Brew' } },
+    { className: 'mini', attrs: { role: 'group', 'aria-label': text().mini.label } },
     h('div', { className: 'ring' }, circle.svg, icon(timer.phase === 'break' ? 'break-thin' : 'focus', 16)),
     h('div', {}, h('p', { className: 'label' }, label), time),
     playPauseButton(timer),
-    iconButton('expand', 16, 'Expandir', 'secondary', () => void send({ type: 'expand' })),
+    iconButton('expand', 16, text().mini.expand, 'secondary', () => void send({ type: 'expand' })),
   );
 
   return {

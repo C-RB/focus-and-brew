@@ -1,4 +1,5 @@
 import type { Phase } from '../../domain/types.ts';
+import { text } from '../../i18n/index.ts';
 import { h } from '../../ui/dom.ts';
 import { icon, iconButton } from '../../ui/icon.ts';
 import { withTooltip } from '../../ui/tooltip.ts';
@@ -17,10 +18,10 @@ function navigation(): HTMLElement {
   return h(
     'nav',
     { className: 'topbar end' },
-    navButton('timer', 'Temporizadores', () => showInPanel('timers')),
-    navButton('stats', 'Estadísticas', () => showInPanel('stats')),
-    navButton('settings', 'Ajustes', () => showInPanel('settings')),
-    navButton('minimize', 'Minimizar', () => void minimizeToPage()),
+    navButton('timer', text().nav.timers, () => showInPanel('timers')),
+    navButton('stats', text().nav.stats, () => showInPanel('stats')),
+    navButton('settings', text().nav.settings, () => showInPanel('settings')),
+    navButton('minimize', text().nav.minimize, () => void minimizeToPage()),
   );
 }
 

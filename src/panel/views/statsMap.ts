@@ -1,15 +1,16 @@
 import { hours } from '../../domain/format.ts';
 import type { HistoryDay } from '../../domain/activity.ts';
+import { text } from '../../i18n/index.ts';
 import { h } from '../../ui/dom.ts';
 
-/** Only some rows are labelled, to keep the column light. */
-const ROW_LABELS = ['Lun', '', 'Mié', '', 'Vie', '', ''];
+/** Only some rows are labelled (Monday, Wednesday and Friday), to keep the column light. */
+const LABELLED_ROWS = [0, 2, 4];
 const LEVELS = [0, 1, 2, 3, 4];
 
-const shortDate = (date: number) => new Date(date).toLocaleDateString('es', { day: 'numeric', month: 'short' });
+const shortDate = (date: number) => new Date(date).toLocaleDateString(text().locale, { day: 'numeric', month: 'short' });
 
 function monthName(date: number): string {
-  const name = new Date(date).toLocaleDateString('es', { month: 'short' }).replace('.', '');
+  const name = new Date(date).toLocaleDateString(text().locale, { month: 'short' }).replace('.', '');
   return name.charAt(0).toUpperCase() + name.slice(1, 3);
 }
 
@@ -29,12 +30,12 @@ function column(week: HistoryDay[]): HTMLElement {
 }
 
 function rowLabels(): HTMLElement {
-  return h('div', { className: 'column' }, h('small', {}), ...ROW_LABELS.map((label) => h('span', {}, label)));
+  return h('div', { className: 'column' }, h('small', {}), ...text().stats.shortDays.map((day, row) => h('span', {}, LABELLED_ROWS.includes(row) ? day : '')));
 }
 
 function legend(): HTMLElement {
   const levels = LEVELS.map((level) => h('i', { className: `level-${level}` }));
-  return h('div', { className: 'legend' }, 'Menos', ...levels, 'Más');
+  return h('div', { className: 'legend' }, text().stats.less, ...levels, text().stats.more);
 }
 
 /** One square per day, darker the more focus minutes. */
@@ -42,7 +43,7 @@ export function mapCard(history: HistoryDay[][]): HTMLElement {
   return h(
     'div',
     { className: 'card stats-card map' },
-    h('div', { className: 'card-title' }, h('h2', {}, 'Mapa de actividad'), h('span', { className: 'muted' }, 'Últimos 4 meses')),
+    h('div', { className: 'card-title' }, h('h2', {}, text().stats.mapTitle), h('span', { className: 'muted' }, text().stats.lastMonths)),
     h('div', { className: 'weeks' }, rowLabels(), ...history.map(column)),
     legend(),
   );

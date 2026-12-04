@@ -1,3 +1,4 @@
+import { text } from '../../i18n/index.ts';
 import { h } from '../../ui/dom.ts';
 import { icon } from '../../ui/icon.ts';
 
@@ -8,7 +9,7 @@ export function roundPicker(value: number, onChange: (rounds: number) => void): 
   const figure = h('b', {}, String(value));
   const options = Array.from({ length: Math.max(CHOICES, value) }, (_, index) => {
     const rounds = index + 1;
-    const button = h('button', { type: 'button', attrs: { 'aria-label': `${rounds} rondas` } }, icon('cup', 22), h('span', {}, String(rounds)));
+    const button = h('button', { type: 'button', attrs: { 'aria-label': text().edit.roundsAria(rounds) } }, icon('cup', 22), h('span', {}, String(rounds)));
     button.onclick = () => select(rounds);
     return button;
   });
@@ -32,7 +33,7 @@ export function roundPicker(value: number, onChange: (rounds: number) => void): 
       'div',
       { className: 'slider-head' },
       h('span', { className: 'badge' }, icon('reset', 16)),
-      h('span', { className: 'slider-text' }, h('strong', {}, 'Rondas'), h('small', {}, 'Toca una taza para elegir')),
+      h('span', { className: 'slider-text' }, h('strong', {}, text().edit.rounds), h('small', {}, text().edit.roundsHint)),
       h('span', { className: 'figure' }, figure),
     ),
     h('div', { className: 'round-picker' }, ...options),

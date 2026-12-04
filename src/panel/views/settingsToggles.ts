@@ -1,7 +1,8 @@
 import type { Settings } from '../../domain/types.ts';
 import { h } from '../../ui/dom.ts';
 
-export type Toggle = Exclude<keyof Settings, 'theme' | 'dailyGoal'>;
+/** The settings that are on or off. */
+export type Toggle = { [K in keyof Settings]: Settings[K] extends boolean ? K : never }[keyof Settings];
 export type Update = (patch: Partial<Settings>) => void;
 
 export interface ToggleSpec {

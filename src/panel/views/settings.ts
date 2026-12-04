@@ -1,22 +1,32 @@
 import { activePreset } from '../../domain/presets.ts';
+import { text } from '../../i18n/index.ts';
 import { screen } from '../components/screen.ts';
 import type { Context, View } from '../../app/context.ts';
+import { ambientCard } from './settingsAmbient.ts';
 import { goalCard } from './settingsGoal.ts';
+import { languageCard } from './settingsLanguage.ts';
 import { themeCard } from './settingsTheme.ts';
 import { toggleCard, type ToggleSpec, type Update } from './settingsToggles.ts';
+import { send } from '../../platform/messages.ts';
 import { save } from '../../platform/storage.ts';
 
-const SESSION_TOGGLES: ToggleSpec[] = [
-  { key: 'autoStartBreaks', label: 'Iniciar descansos solos', hint: 'Sin tocar nada al terminar' },
-  { key: 'autoStartFocus', label: 'Iniciar el siguiente enfoque solo' },
-];
+function sessionToggles(): ToggleSpec[] {
+  const { autoBreaks, autoFocus } = text().settings;
+  return [
+    { key: 'autoStartBreaks', ...autoBreaks },
+    { key: 'autoStartFocus', ...autoFocus },
+  ];
+}
 
-const NOTICE_TOGGLES: ToggleSpec[] = [
-  { key: 'notifications', label: 'Notificar al terminar' },
-  { key: 'sound', label: 'Sonidos suaves de aviso' },
-  { key: 'badge', label: 'Mostrar tiempo en el ícono' },
-  { key: 'openMinimized', label: 'Abrir minimizado', hint: 'Al comenzar, pasa al mini reproductor' },
-];
+function noticeToggles(): ToggleSpec[] {
+  const { notify, sound, badge, minimized } = text().settings;
+  return [
+    { key: 'notifications', ...notify },
+    { key: 'sound', ...sound },
+    { key: 'badge', ...badge },
+    { key: 'openMinimized', ...minimized },
+  ];
+}
 
 export function settingsView(context: Context): View {
   const { settings } = context.data;
@@ -30,9 +40,11 @@ export function settingsView(context: Context): View {
   return {
     element: screen([
       goalCard(settings.dailyGoal, activePreset(context.data).focus, (dailyGoal) => update({ dailyGoal })),
-      toggleCard('Sesiones', SESSION_TOGGLES, settings, update),
-      toggleCard('Avisos', NOTICE_TOGGLES, settings, update),
+      toggleCard(text().settings.sessions, sessionToggles(), settings, update),
+      toggleCard(text().settings.notices, noticeToggles(), settings, update),
+      ambientCard(settings, update, (sound, volume) => void send({ type: 'previewAmbient', sound, volume })),
       themeCard(settings, update),
+      languageCard(settings, update),
     ]),
   };
 }

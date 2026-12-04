@@ -1,10 +1,6 @@
 import type { Phase, ThemeId } from '../domain/types.ts';
+import { text } from '../i18n/index.ts';
 import { drawIcon } from './toolbarIcon.ts';
-
-const MESSAGES: Record<Phase, { title: string; message: string }> = {
-  focus: { title: 'Hora de un descanso', message: 'Terminaste tu sesión de enfoque.' },
-  break: { title: 'Volver al enfoque', message: 'Tu descanso ha terminado.' },
-};
 
 /** One id for every phase end, so an old notice never stays next to the new one. */
 const ID = 'phase-end';
@@ -25,6 +21,6 @@ export async function notifyPhaseEnd(finished: Phase, theme: ThemeId, silent: bo
     type: 'basic',
     silent,
     iconUrl: await toDataUrl(await drawIcon(128, theme)),
-    ...MESSAGES[finished],
+    ...(finished === 'focus' ? text().notice.focusEnd : text().notice.breakEnd),
   });
 }

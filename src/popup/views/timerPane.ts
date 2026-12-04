@@ -2,9 +2,9 @@ import { clock } from '../../domain/format.ts';
 import { activePreset } from '../../domain/presets.ts';
 import { durationMs, nextRound, remaining } from '../../domain/timer.ts';
 import type { Data, Phase } from '../../domain/types.ts';
+import { text } from '../../i18n/index.ts';
 import { h } from '../../ui/dom.ts';
 import { icon } from '../../ui/icon.ts';
-import { PHASE_LABEL } from '../../ui/labels.ts';
 import { ring, type Ring } from '../../ui/ring.ts';
 import type { Context, View } from '../../app/context.ts';
 import { cycleRestart } from './cycleRestart.ts';
@@ -25,10 +25,11 @@ function caption(data: Data, phase: Phase): string {
   const preset = activePreset(data);
   const { timer } = data;
   if (timer.phase !== phase) {
-    return phase === 'break' ? 'A continuación' : `Sesión ${nextRound(preset, timer.round)} de ${preset.rounds}`;
+    return phase === 'break' ? text().timer.next : text().timer.session(nextRound(preset, timer.round), preset.rounds);
   }
-  const position = `${phase === 'focus' ? 'Sesión' : 'Descanso'} ${timer.round} de ${preset.rounds}`;
-  return timer.status === 'paused' ? `En pausa · ${position}` : position;
+  const { session, breakOf, paused } = text().timer;
+  const position = (phase === 'focus' ? session : breakOf)(timer.round, preset.rounds);
+  return timer.status === 'paused' ? paused(position) : position;
 }
 
 /** Keeps the time and the ring of the active pane in step with the clock. */
@@ -60,7 +61,7 @@ export function timerPane(context: Context, phase: Phase): View {
     'div',
     { className: `pane ${state}` },
     timerTopbar(phase),
-    h('h2', {}, PHASE_LABEL[phase]),
+    h('h2', {}, text().phase[phase]),
     h('div', { className: `ring ${solid ? 'solid' : ''}` }, circle.svg, icon(phase === 'break' ? 'break-thin' : phase, 46)),
     time,
     h('p', { className: 'caption' }, caption(data, phase)),

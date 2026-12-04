@@ -20,7 +20,13 @@ export interface Preset {
   coffee?: Coffee;
 }
 
+/** The languages the app is written in. */
+export type Language = 'es' | 'en';
+
 export type ThemeId = 'wine' | 'navy' | 'green' | 'plum';
+
+/** Background sound while studying. */
+export type AmbientId = 'none' | 'cafe' | 'rain' | 'brown';
 
 export interface Settings {
   autoStartBreaks: boolean;
@@ -32,6 +38,11 @@ export interface Settings {
   /** Focus sessions the user wants to finish each day. */
   dailyGoal: number;
   theme: ThemeId;
+  /** Null until the user chooses on the welcome screen. */
+  language: Language | null;
+  ambient: AmbientId;
+  /** 1 to 100. */
+  ambientVolume: number;
 }
 
 export interface TimerState {

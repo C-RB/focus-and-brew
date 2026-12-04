@@ -1,13 +1,10 @@
 import { bestDay, chartTop, type Day } from '../../domain/stats.ts';
+import { text } from '../../i18n/index.ts';
 import { h } from '../../ui/dom.ts';
 import { icon } from '../../ui/icon.ts';
 
-const SHORT_DAYS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
-const LONG_DAYS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
-
 function streakChip(streak: number): HTMLElement {
-  const text = `Racha de ${streak} ${streak === 1 ? 'día' : 'días'}`;
-  return h('span', { className: 'streak' }, icon('flame', 12), text);
+  return h('span', { className: 'streak' }, icon('flame', 12), text().stats.streak(streak));
 }
 
 /** Four steps from the top down to zero. */
@@ -22,15 +19,15 @@ function bar({ minutes }: Day, index: number, top: number, best: boolean): HTMLE
   column.style.height = `calc(var(--plot) * ${minutes / top})`;
   return h(
     'div',
-    { className: best ? 'bar best' : 'bar', title: `${LONG_DAYS[index]}: ${minutes} min` },
+    { className: best ? 'bar best' : 'bar', title: `${text().stats.longDays[index]}: ${minutes} min` },
     column,
-    h('small', {}, SHORT_DAYS[index]!),
+    h('small', {}, text().stats.shortDays[index]!),
   );
 }
 
 function verdict(best: number | null): string {
-  if (best === null) return 'Aún no hay minutos esta semana. ¡Empieza hoy!';
-  return `Tu mejor día fue el ${LONG_DAYS[best]}. ¡Repítelo!`;
+  if (best === null) return text().stats.noMinutes;
+  return text().stats.bestDay(text().stats.longDays[best]!);
 }
 
 export function chartCard(week: Day[], streak: number): HTMLElement {
@@ -40,7 +37,7 @@ export function chartCard(week: Day[], streak: number): HTMLElement {
   return h(
     'div',
     { className: 'card stats-card' },
-    h('div', { className: 'card-title' }, h('h2', {}, 'Uso semanal'), streakChip(streak)),
+    h('div', { className: 'card-title' }, h('h2', {}, text().stats.weekTitle), streakChip(streak)),
     h('div', { className: 'chart' }, gridLines(top), h('div', { className: 'bars' }, ...bars)),
     h('p', {}, verdict(best)),
   );

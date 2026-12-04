@@ -1,4 +1,5 @@
 import type { Preset } from '../../domain/types.ts';
+import { text } from '../../i18n/index.ts';
 import { send } from '../../platform/messages.ts';
 import { h } from '../../ui/dom.ts';
 import { textButton } from '../../ui/icon.ts';
@@ -9,8 +10,6 @@ import { durationsCard } from './durations.ts';
 import { identityCard } from './editIdentity.ts';
 import { useTimer } from './useTimer.ts';
 
-const DEFAULT_NAME = 'Mi temporizador';
-
 /** A copy to edit, so cancelling leaves the original untouched. */
 function createDraft(existing: Preset | undefined): Preset {
   if (existing) return { ...existing };
@@ -19,7 +18,7 @@ function createDraft(existing: Preset | undefined): Preset {
 
 /** A new timer is put to use right away; an edited one returns to the list. */
 async function saveDraft(context: Context, draft: Preset, isNew: boolean): Promise<void> {
-  await send({ type: 'savePreset', preset: { ...draft, name: draft.name.trim() || DEFAULT_NAME } });
+  await send({ type: 'savePreset', preset: { ...draft, name: draft.name.trim() || text().edit.defaultName } });
   if (isNew) await useTimer(draft.id);
   else context.go({ name: 'timers' });
 }
@@ -30,8 +29,8 @@ function formActions(context: Context, draft: Preset, isNew: boolean): HTMLEleme
   return h(
     'div',
     { className: 'actions footer' },
-    textButton('Cancelar', null, 'button outline', cancel),
-    textButton('Guardar timer', 'check', 'button primary', submit),
+    textButton(text().common.cancel, null, 'button outline', cancel),
+    textButton(text().edit.save, 'check', 'button primary', submit),
   );
 }
 
@@ -42,8 +41,8 @@ async function deleteTimer(context: Context, id: string): Promise<void> {
 
 function deleteButton(context: Context, id: string): HTMLElement {
   return confirmButton({
-    label: 'ELIMINAR TEMPORIZADOR',
-    confirmLabel: 'TOCA OTRA VEZ PARA ELIMINAR',
+    label: text().edit.delete,
+    confirmLabel: text().edit.deleteAgain,
     className: 'button danger',
     onConfirm: () => void deleteTimer(context, id),
   });
@@ -52,11 +51,11 @@ function deleteButton(context: Context, id: string): HTMLElement {
 export function editTimerView(context: Context, id: string | null): View {
   const existing = context.data.customPresets.find((preset) => preset.id === id);
   const draft = createDraft(existing);
-  const title = screenTitle(context, existing ? 'Editar timer' : 'Nuevo timer', 'Arma tu propia sesión', { name: 'timers' });
+  const title = screenTitle(context, existing ? text().edit.titleEdit : text().edit.titleNew, text().edit.subtitle, { name: 'timers' });
   const content = [
     title,
     identityCard(draft),
-    h('h2', { className: 'card-label' }, 'Duración'),
+    h('h2', { className: 'card-label' }, text().edit.duration),
     durationsCard(draft),
     !!existing && deleteButton(context, existing.id),
   ];

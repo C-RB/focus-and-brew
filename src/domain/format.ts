@@ -15,10 +15,10 @@ export function badgeText(ms: number): string {
   return `${Math.floor(total / 60)}:${pad(total % 60)}`;
 }
 
-/** Big figure and its unit: 45 -> "45" min, 726 -> "12,1" h */
-export function amount(minutes: number): { value: string; unit: string } {
+/** Big figure and its unit: 45 -> "45" min, 726 -> "12,1" h (the separator follows the locale) */
+export function amount(minutes: number, locale: string): { value: string; unit: string } {
   if (minutes < 60) return { value: String(minutes), unit: 'min' };
-  return { value: (minutes / 60).toLocaleString('es', { maximumFractionDigits: 1 }), unit: 'h' };
+  return { value: (minutes / 60).toLocaleString(locale, { maximumFractionDigits: 1 }), unit: 'h' };
 }
 
 /** 130 -> "2 h 10", 45 -> "45 min" */

@@ -1,4 +1,5 @@
 import type { Data } from '../domain/types.ts';
+import { text, useLanguage } from '../i18n/index.ts';
 import { applyTheme } from '../ui/theme.ts';
 import type { Context, Route, View } from './context.ts';
 
@@ -20,7 +21,12 @@ export function createApp(root: HTMLElement, initial: Data, createView: CreateVi
   /** Redrawing the same screen, e.g. after a setting changes, must not jump to the top. */
   const scrollable = () => root.querySelector('.screen-body');
 
-  const paintTheme = () => applyTheme(document.documentElement, data.settings.theme);
+  /** The theme and the language are settings, so they follow the data on every redraw. */
+  const paintTheme = () => {
+    applyTheme(document.documentElement, data.settings.theme);
+    useLanguage(data.settings.language);
+    document.documentElement.lang = text().locale;
+  };
 
   const context: Context = {
     get data() {

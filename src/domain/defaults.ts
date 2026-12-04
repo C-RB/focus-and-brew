@@ -11,6 +11,9 @@ const DEFAULT_SETTINGS: Settings = {
   openMinimized: false,
   dailyGoal: 8,
   theme: 'wine',
+  language: null,
+  ambient: 'none',
+  ambientVolume: 40,
 };
 
 /** Fills whatever has not been saved yet. */

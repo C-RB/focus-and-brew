@@ -57,7 +57,7 @@ async function expandPlayer(): Promise<void> {
   await chrome.action.openPopup().catch(() => undefined);
 }
 
-function apply(data: Data, message: Exclude<Message, { type: 'expand' | 'showTimer' }>): Promise<void> {
+function apply(data: Data, message: Exclude<Message, { type: 'expand' | 'showTimer' | 'previewAmbient' }>): Promise<void> {
   switch (message.type) {
     case 'sync':
       return Promise.resolve();
@@ -74,7 +74,7 @@ function apply(data: Data, message: Exclude<Message, { type: 'expand' | 'showTim
   }
 }
 
-export async function handleMessage(message: Exclude<Message, { type: 'showTimer' }>): Promise<void> {
+export async function handleMessage(message: Exclude<Message, { type: 'showTimer' | 'previewAmbient' }>): Promise<void> {
   if (message.type === 'expand') return expandPlayer();
   // Refresh first so the command acts on an up-to-date timer, and after to reschedule.
   await refresh();

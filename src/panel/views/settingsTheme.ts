@@ -1,6 +1,6 @@
 import type { Settings, ThemeId } from '../../domain/types.ts';
+import { text } from '../../i18n/index.ts';
 import { h } from '../../ui/dom.ts';
-import { THEME_LABEL } from '../../ui/labels.ts';
 import { THEMES } from '../../ui/theme.ts';
 import type { Update } from './settingsToggles.ts';
 
@@ -11,8 +11,8 @@ function swatch(theme: ThemeId, checked: boolean, onSelect: () => void): HTMLEle
     className: 'swatch',
     checked,
     onchange: onSelect,
-    title: THEME_LABEL[theme],
-    attrs: { 'aria-label': THEME_LABEL[theme] },
+    title: text().theme[theme],
+    attrs: { 'aria-label': text().theme[theme] },
   });
   input.style.setProperty('--swatch', THEMES[theme]);
   return input;
@@ -25,6 +25,6 @@ export function themeCard(settings: Settings, update: Update): HTMLElement {
   return h(
     'div',
     { className: 'card settings-card' },
-    h('div', { className: 'swatches' }, h('h2', { className: 'grow' }, 'Color del tema'), ...swatches),
+    h('div', { className: 'swatches' }, h('h2', { className: 'grow' }, text().settings.themeTitle), ...swatches),
   );
 }

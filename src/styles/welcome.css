@@ -1,0 +1,10 @@
+.welcome { height: 385px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; background: var(--c50); color: var(--c900); text-align: center; }
+.welcome-logo { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 6px; border-radius: 50%; background: var(--c900); color: var(--c50); }
+.welcome h1 { font-size: 22px; }
+.welcome p { margin-bottom: 8px; font-size: 13px; color: var(--text-secondary); }
+.language-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 330px; }
+.language-choice { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 16px 10px; border: 1.5px solid var(--border); border-radius: 12px; background: white; color: var(--c900); cursor: pointer; }
+.language-choice strong { font-size: 16px; }
+.language-choice small { font-size: 11px; color: var(--c500); }
+.language-choice:hover { border-color: var(--c400); }
+.language-choice[aria-pressed='true'] { border-color: var(--c900); background: var(--c120); }

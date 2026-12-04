@@ -1,4 +1,5 @@
 import type { Data, TimerState } from '../domain/types.ts';
+import { text } from '../i18n/index.ts';
 import { send } from '../platform/messages.ts';
 import { minimizeToPage } from './minimize.ts';
 import { offerUndo } from './undo.ts';
@@ -21,9 +22,9 @@ async function undoable(type: 'reset' | 'skip' | 'restartCycle', previous: Timer
   offerUndo(message, () => void send({ type: 'restore', timer: previous }));
 }
 
-export const resetTimer = ({ timer }: Data) => void undoable('reset', timer, 'Reiniciado');
+export const resetTimer = ({ timer }: Data) => void undoable('reset', timer, text().timer.wasReset);
 
-export const restartCycle = ({ timer }: Data) => void undoable('restartCycle', timer, 'Ciclo reiniciado');
+export const restartCycle = ({ timer }: Data) => void undoable('restartCycle', timer, text().timer.cycleRestarted);
 
 export const skipPhase = ({ timer }: Data) =>
-  void undoable('skip', timer, 'Saltado');
+  void undoable('skip', timer, text().timer.wasSkipped);

@@ -6,7 +6,6 @@ import type { Session } from './types.ts';
 export const MAX_DAILY_GOAL = 12;
 
 export interface Day {
-  label: string;
   minutes: number;
   today: boolean;
 }
@@ -37,9 +36,9 @@ function minutesPerDay(sessions: Session[]): Map<number, number> {
 
 function weekDays(today: number, totals: Map<number, number>): Day[] {
   const monday = startOfWeek(today);
-  return Array.from('LMXJVSD', (label, index) => {
+  return Array.from({ length: 7 }, (_, index) => {
     const day = addDays(monday, index);
-    return { label, minutes: totals.get(day) ?? 0, today: day === today };
+    return { minutes: totals.get(day) ?? 0, today: day === today };
   });
 }
 

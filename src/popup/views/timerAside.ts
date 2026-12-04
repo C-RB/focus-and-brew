@@ -1,12 +1,13 @@
 import { cupsToday } from '../../domain/stats.ts';
 import type { Data, Phase } from '../../domain/types.ts';
+import { text } from '../../i18n/index.ts';
 import { h } from '../../ui/dom.ts';
 import { cups } from '../../ui/cups.ts';
 
 function goalMessage(brewed: number, goal: number): string {
-  if (brewed === 0) return 'Prepara tu primera taza';
-  const progress = `${brewed} de ${goal} tazas`;
-  return brewed >= goal ? `${progress} · ¡meta lograda!` : `${progress} · ¡vas bien!`;
+  const { firstCup, cups, goalReached, onTrack } = text().timer;
+  if (brewed === 0) return firstCup;
+  return `${cups(brewed, goal)} · ${brewed >= goal ? goalReached : onTrack}`;
 }
 
 function dailyGoal({ sessions, settings }: Data): HTMLElement {
@@ -14,7 +15,7 @@ function dailyGoal({ sessions, settings }: Data): HTMLElement {
   return h(
     'div',
     { className: 'goal' },
-    h('h3', {}, 'META DE HOY'),
+    h('h3', {}, text().timer.goalTitle),
     cups(brewed, settings.dailyGoal, settings.dailyGoal > 10 ? 13 : 16),
     h('p', {}, goalMessage(brewed, settings.dailyGoal)),
   );

@@ -1,6 +1,7 @@
 // Entry point of the service worker: only wires events to their handlers.
-import { onMessage } from '../platform/messages.ts';
+import { onMessage, type Message } from '../platform/messages.ts';
 import { load, onDataChange } from '../platform/storage.ts';
+import { previewAmbient, syncAmbient } from './ambient.ts';
 import { updateBadge } from './badge.ts';
 import { handleMessage } from './commands.ts';
 import { injectIntoOpenTabs } from './inject.ts';
@@ -13,6 +14,7 @@ async function applySettings(): Promise<void> {
   const data = await load();
   await paintToolbarIcon(data.settings.theme);
   await updateBadge(data);
+  await syncAmbient(data);
 }
 
 async function boot(): Promise<void> {
@@ -20,8 +22,14 @@ async function boot(): Promise<void> {
   await refresh();
 }
 
-// Opening the popup only waits; it must not hold back the timer's queue.
-onMessage((message) => (message.type === 'showTimer' ? showTimerPopup() : serial(() => handleMessage(message))));
+/** Opening the popup and previewing a sound only wait; they must not hold back the timer's queue. */
+function route(message: Message): Promise<unknown> {
+  if (message.type === 'showTimer') return showTimerPopup();
+  if (message.type === 'previewAmbient') return previewAmbient(message.sound, message.volume);
+  return serial(() => handleMessage(message));
+}
+
+onMessage(route);
 onDataChange(() => void serial(applySettings), ['settings']);
 chrome.alarms.onAlarm.addListener(() => void serial(refresh));
 chrome.runtime.onInstalled.addListener(() => {

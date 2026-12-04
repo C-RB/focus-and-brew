@@ -1,4 +1,5 @@
 import type { Data, PlayerPosition } from '../domain/types.ts';
+import { useLanguage } from '../i18n/index.ts';
 import { save } from '../platform/storage.ts';
 import { makeDraggable, place } from './drag.ts';
 import { loadFonts } from './fonts.ts';
@@ -26,6 +27,7 @@ export function showPlayer(data: Data): void {
   unmount();
   position = data.playerPosition;
   if (!data.minimized) return;
+  useLanguage(data.settings.language);
   loadFonts();
   player = createMiniPlayer(data);
   document.documentElement.append(player.element);
